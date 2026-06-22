@@ -38,6 +38,10 @@ const I = {
   mango:      'https://images.pexels.com/photos/8813997/pexels-photo-8813997.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   cream:      'https://images.pexels.com/photos/3304175/pexels-photo-3304175.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   strawCream: 'https://images.pexels.com/photos/8178732/pexels-photo-8178732.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  falooda1:    'https://images.pexels.com/photos/18646641/pexels-photo-18646641.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  falooda2:    'https://images.pexels.com/photos/2835351/pexels-photo-2835351.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  samosa:      'https://images.pexels.com/photos/37153389/pexels-photo-37153389.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  miniSandwich:'https://images.pexels.com/photos/16436249/pexels-photo-16436249.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
 };
 
 export const CATEGORIES: Category[] = [
@@ -47,6 +51,12 @@ export const CATEGORIES: Category[] = [
   { id: 'supreme', nameEn: 'Supreme',      nameAr: 'سوبريم',        emoji: '👑' },
   { id: 'bliss',   nameEn: 'Banana Bliss', nameAr: 'بليس شيك',     emoji: '🍌' },
   { id: 'cream',   nameEn: 'Fresh Cream',  nameAr: 'كريم فريش',    emoji: '🍧' },
+  { id: 'falooda',   nameEn: 'Falooda',       nameAr: 'فالودة',         emoji: '🍓' },
+  { id: 'banalooda', nameEn: 'Banalooda',     nameAr: 'بانالودا',       emoji: '🍫' },
+  { id: 'kids',      nameEn: 'Kids',          nameAr: 'للأطفال',        emoji: '👶' },
+  { id: 'regular',   nameEn: 'Regular',       nameAr: 'ريجولار',        emoji: '⭐' },
+  { id: 'cheesy',    nameEn: 'Cheesy Hot',    nameAr: 'تشيزي هوت',      emoji: '🧀' },
+  { id: 'combo',     nameEn: 'Combos',        nameAr: 'كومبو',          emoji: '🎁' },
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -359,5 +369,227 @@ export const MENU_ITEMS: MenuItem[] = [
     descEn: 'Crisp apple slices and banana layered with fresh cream.',
     descAr: 'شرائح تفاح مقرمشة وموز مع كريمة طازجة.',
     image: I.apricot, priceSmall: 12, priceLarge: 12,
+  },
+
+  // ─── FALOODA & SPECIALS ──────────────────────────────────────────
+  {
+    id: 'fl1', categoryId: 'falooda',
+    nameEn: 'Mango Mastani', nameAr: 'مانجو مستاني',
+    descEn: 'A Pune-style indulgence — mango ice cream, fresh mango chunks, dry fruits and creamy avil milk base.',
+    descAr: 'مستاني من بيون — آيس كريم المانجو وقطع المانجو الطازجة والمكسرات المجففة على قاعدة أويل ميلك.',
+    image: I.mangoNut, priceSmall: 15, priceLarge: 18, badge: 'new',
+  },
+  {
+    id: 'fl2', categoryId: 'falooda',
+    nameEn: 'Matka Malai Falooda', nameAr: 'مطكة مالاي فالودة',
+    descEn: 'Served in a traditional clay pot — rose falooda with basil seeds, rich milk and fresh malai cream.',
+    descAr: 'يُقدَّم في قدر طيني تقليدي — فالودة بنكهة الورد مع بذور الريحان والحليب الغني وكريمة المالاي.',
+    image: I.cream, priceSmall: 15, priceLarge: 18, badge: 'new',
+  },
+  {
+    id: 'fl3', categoryId: 'falooda',
+    nameEn: 'Royal Falooda', nameAr: 'رويال فالودة',
+    descEn: 'Premium multi-layer falooda with saffron milk, vermicelli, basil seeds, rose syrup and dry fruits.',
+    descAr: 'فالودة فاخرة متعددة الطبقات مع حليب الزعفران والشعيرية وبذور الريحان وشراب الورد والمكسرات.',
+    image: I.royal, priceSmall: 18, priceLarge: 20, badge: 'popular',
+  },
+
+  // ─── BANALOODA FALOODA FEST ──────────────────────────────────────
+  {
+    id: 'ba1', categoryId: 'banalooda',
+    nameEn: 'Royal Banalooda', nameAr: 'رويال بانالودا',
+    descEn: 'Banana falooda royale — layered with fresh banana, basil seeds, rose syrup and premium toppings.',
+    descAr: 'بانالودا ملكية — طبقات من الموز وبذور الريحان وشراب الورد والإضافات الفاخرة.',
+    image: I.royal, priceSmall: 8, priceLarge: 9, badge: 'popular',
+  },
+  {
+    id: 'ba2', categoryId: 'banalooda',
+    nameEn: 'Chocolate Banalooda', nameAr: 'بانالودا الشوكولاتة',
+    descEn: 'Creamy chocolate falooda layered with fresh banana slices and rich chocolate sauce.',
+    descAr: 'فالودة شوكولاتة كريمية مع شرائح موز طازجة وصوص شوكولاتة غني.',
+    image: I.chocoNut, priceSmall: 9, priceLarge: 10,
+  },
+  {
+    id: 'ba3', categoryId: 'banalooda',
+    nameEn: 'Strawberry Banalooda', nameAr: 'بانالودا الفراولة',
+    descEn: 'Vibrant strawberry falooda with fresh banana and sweet rose basil milk.',
+    descAr: 'فالودة فراولة نابضة بالحياة مع موز طازج وحليب ريحان ورد حلو.',
+    image: I.falooda1, priceSmall: 10, priceLarge: 11,
+  },
+  {
+    id: 'ba4', categoryId: 'banalooda',
+    nameEn: 'Dryfruit Banalooda', nameAr: 'بانالودا الفواكه المجففة',
+    descEn: 'Premium dry fruits and banana in a luxurious falooda with saffron-infused milk.',
+    descAr: 'فواكه مجففة فاخرة وموز في فالودة فاخرة مع حليب الزعفران.',
+    image: I.dryFruits, priceSmall: 12, priceLarge: 13, badge: 'popular',
+  },
+  {
+    id: 'ba5', categoryId: 'banalooda',
+    nameEn: 'Mango Banalooda', nameAr: 'مانجو بانالودا',
+    descEn: 'Tropical mango falooda with fresh banana slices and sweet rose basil seeds.',
+    descAr: 'فالودة مانجو استوائية مع شرائح موز طازجة وبذور ريحان ورد حلوة.',
+    image: I.mangoNut, priceSmall: 9, priceLarge: 10,
+  },
+  {
+    id: 'ba6', categoryId: 'banalooda',
+    nameEn: 'Pista Banalooda', nameAr: 'الفستق بانالودا',
+    descEn: 'Pistachio-crowned falooda with banana and creamy basil seed milk.',
+    descAr: 'فالودة مزينة بالفستق مع الموز وحليب بذور الريحان الكريمي.',
+    image: I.pistaNut, priceSmall: 10, priceLarge: 11,
+  },
+
+  // ─── KIDS AVIL MILK ──────────────────────────────────────────────
+  {
+    id: 'k1', categoryId: 'kids',
+    nameEn: 'Kids', nameAr: 'كيدس',
+    descEn: 'A small, perfectly portioned avil milk for kids — sweet and delightful.',
+    descAr: 'أويل ميلك بحجم صغير مثالي للأطفال — حلو ومبهج.',
+    image: I.cameo, priceSmall: 5, priceLarge: 5,
+  },
+  {
+    id: 'k2', categoryId: 'kids',
+    nameEn: 'SP Kid', nameAr: 'كيد خاص',
+    descEn: 'Special kids avil milk with extra fruity toppings kids love.',
+    descAr: 'أويل ميلك خاص للأطفال مع إضافات فاكهية يحبها الأطفال.',
+    image: I.fruitNut, priceSmall: 8, priceLarge: 8,
+  },
+  {
+    id: 'k3', categoryId: 'kids',
+    nameEn: 'Nutella Kid', nameAr: 'نوتيلا كيد',
+    descEn: 'Kids avil milk drizzled with creamy Nutella — a chocolatey treat!',
+    descAr: 'أويل ميلك للأطفال مع نوتيلا كريمية — متعة بالشوكولاتة!',
+    image: I.chikkuNut, priceSmall: 9, priceLarge: 9,
+  },
+  {
+    id: 'k4', categoryId: 'kids',
+    nameEn: 'Choco Kid', nameAr: 'تشوكو كيد',
+    descEn: 'Chocolate-topped kids avil milk — every child\'s favourite!',
+    descAr: 'أويل ميلك للأطفال بالشوكولاتة — المفضل عند كل طفل!',
+    image: I.chocoNut, priceSmall: 9, priceLarge: 9,
+  },
+  {
+    id: 'k5', categoryId: 'kids',
+    nameEn: 'Super Kid', nameAr: 'سوبر كيد',
+    descEn: 'A super-sized kids treat with extra flavour toppings.',
+    descAr: 'حلوى سوبر كيد بإضافات نكهة إضافية.',
+    image: I.spNuts, priceSmall: 9, priceLarge: 9, badge: 'popular',
+  },
+  {
+    id: 'k6', categoryId: 'kids',
+    nameEn: 'Oreo Kid', nameAr: 'أوريو كيد',
+    descEn: 'Kids avil milk topped with crushed Oreo cookies — irresistible!',
+    descAr: 'أويل ميلك للأطفال مع أوريو مطحون — لا يقاوم!',
+    image: I.badam, priceSmall: 9, priceLarge: 9,
+  },
+  {
+    id: 'k7', categoryId: 'kids',
+    nameEn: 'Kid Nut', nameAr: 'كيد ناتس',
+    descEn: 'Kids avil milk loaded with assorted nuts and fruit toppings.',
+    descAr: 'أويل ميلك للأطفال مع مكسرات متنوعة وإضافات الفاكهة.',
+    image: I.arabianNut, priceSmall: 9, priceLarge: 9,
+  },
+
+  // ─── REGULAR AVIL MILK ───────────────────────────────────────────
+  {
+    id: 'r1', categoryId: 'regular',
+    nameEn: 'Normal', nameAr: 'عادي',
+    descEn: 'The classic MOUZY avil milk — pure, simple, and utterly satisfying.',
+    descAr: 'أويل ميلك موزي الكلاسيكي — نقي وبسيط ومُرضٍ تماماً.',
+    image: I.badam, priceSmall: 7, priceLarge: 7,
+  },
+  {
+    id: 'r2', categoryId: 'regular',
+    nameEn: 'Fruit', nameAr: 'فاكهة',
+    descEn: 'Classic avil milk topped with a generous layer of fresh seasonal fruits.',
+    descAr: 'أويل ميلك الكلاسيكي مع طبقة سخية من الفواكه الموسمية الطازجة.',
+    image: I.fruitNut, priceSmall: 8, priceLarge: 8,
+  },
+  {
+    id: 'r3', categoryId: 'regular',
+    nameEn: 'Normal Boost', nameAr: 'بوست عادي',
+    descEn: 'Regular avil milk with an extra flavour boost — elevated classic.',
+    descAr: 'أويل ميلك عادي مع دفعة نكهة إضافية — كلاسيكي مُرتقٍ.',
+    image: I.cameo, priceSmall: 8, priceLarge: 8,
+  },
+  {
+    id: 'r4', categoryId: 'regular',
+    nameEn: 'White', nameAr: 'أبيض',
+    descEn: 'Pure white avil milk — clean, light and refreshingly classic.',
+    descAr: 'أويل ميلك أبيض نقي — نظيف وخفيف وكلاسيكي منعش.',
+    image: I.spNuts, priceSmall: 9, priceLarge: 9,
+  },
+  {
+    id: 'r5', categoryId: 'regular',
+    nameEn: 'SP Boost', nameAr: 'بوست خاص',
+    descEn: 'Special boosted avil milk with premium toppings and extra flavour.',
+    descAr: 'أويل ميلك مع دفعة خاصة وإضافات فاخرة ونكهة إضافية.',
+    image: I.arabianNut, priceSmall: 10, priceLarge: 10,
+  },
+  {
+    id: 'r6', categoryId: 'regular',
+    nameEn: 'Special', nameAr: 'سبيشل',
+    descEn: 'The signature MOUZY special — maximum toppings, maximum flavour.',
+    descAr: 'سبيشل موزي المميز — أقصى الإضافات وأقصى النكهة.',
+    image: I.royal, priceSmall: 10, priceLarge: 10, badge: 'popular',
+  },
+
+  // ─── CHEESY HOT ──────────────────────────────────────────────────
+  {
+    id: 'ch1', categoryId: 'cheesy',
+    nameEn: 'Cheesy Chicken Samoosa', nameAr: 'سمونة دجاج بالجبنة',
+    descEn: 'Crispy fried samoosa filled with spiced chicken and melted cheese.',
+    descAr: 'سمونة مقلية مقرمشة محشوة بالدجاج المتبل والجبنة المذوبة.',
+    image: I.samosa, priceSmall: 5, priceLarge: 5, badge: 'popular',
+  },
+  {
+    id: 'ch2', categoryId: 'cheesy',
+    nameEn: 'Cheesy Mini Sandwich', nameAr: 'شطيرة صغيرة بالجبنة',
+    descEn: 'Bite-sized mini sandwiches loaded with cheesy chicken filling.',
+    descAr: 'شطائر صغيرة بحجم اللقمة محشوة بالدجاج والجبنة.',
+    image: I.miniSandwich, priceSmall: 5, priceLarge: 5,
+  },
+  {
+    id: 'ch3', categoryId: 'cheesy',
+    nameEn: 'Cheesy Chicken Club Sandwich', nameAr: 'ساندوتش كلوب دجاج بالجبنة',
+    descEn: 'A hearty club sandwich layered with grilled chicken and melted cheese.',
+    descAr: 'ساندوتش كلوب مليء بالدجاج المشوي والجبنة المذوبة.',
+    image: I.miniSandwich, priceSmall: 8, priceLarge: 8,
+  },
+  {
+    id: 'ch4', categoryId: 'cheesy',
+    nameEn: 'Cheesy Chicken Bake', nameAr: 'خبز الدجاج بالجبنة',
+    descEn: 'Freshly baked bread topped with seasoned chicken and bubbling cheese.',
+    descAr: 'خبز طازج مع دجاج متبل وجبنة فقاعية.',
+    image: I.samosa, priceSmall: 8, priceLarge: 8,
+  },
+  {
+    id: 'ch5', categoryId: 'cheesy',
+    nameEn: 'Peanut Butter Bruunch', nameAr: 'بروانش بينوت بوتر',
+    descEn: 'Toasted banana bruunch drizzled with smooth peanut butter and honey.',
+    descAr: 'بروانش موز محمص مع زبدة الفول السوداني الناعمة والعسل.',
+    image: I.miniSandwich, priceSmall: 7, priceLarge: 7,
+  },
+  {
+    id: 'ch6', categoryId: 'cheesy',
+    nameEn: 'Nutella Bruunch', nameAr: 'بروانش نوتيلا',
+    descEn: 'Warm toasted banana bruunch with a generous layer of creamy Nutella.',
+    descAr: 'بروانش موز دافئ محمص مع طبقة سخية من النوتيلا الكريمية.',
+    image: I.miniSandwich, priceSmall: 7, priceLarge: 7,
+  },
+  {
+    id: 'ch7', categoryId: 'cheesy',
+    nameEn: 'Biscoff Bruunch', nameAr: 'بروانش بيسكوف',
+    descEn: 'Toasted banana bruunch smeared with irresistible Biscoff spread.',
+    descAr: 'بروانش موز محمص مع مربى البيسكوف اللا تقاوم.',
+    image: I.miniSandwich, priceSmall: 7, priceLarge: 7, badge: 'new',
+  },
+
+  // ─── COMBO OFFERS ────────────────────────────────────────────────
+  {
+    id: 'co1', categoryId: 'combo',
+    nameEn: 'Normal Avil Milk + Samoosa', nameAr: 'أويل ميلك + سمونة دجاج',
+    descEn: 'Best value combo! Regular avil milk paired with a crispy chicken samoosa.',
+    descAr: 'أفضل قيمة! أويل ميلك عادي مع سمونة دجاج مقرمشة.',
+    image: I.samosa, priceSmall: 9, priceLarge: 9, badge: 'popular',
   },
 ];

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View, Text, ScrollView, FlatList, TouchableOpacity,
-  Image, Modal, StyleSheet, Dimensions, Pressable,
+  Image, Modal, StyleSheet, Dimensions, Pressable, ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import { useLanguage } from '../context/LanguageContext';
 import { CATEGORIES, MENU_ITEMS, MenuItem } from '../data/menuData';
 
@@ -31,12 +32,41 @@ export default function MenuScreen() {
   const [selected, setSelected]   = useState<MenuItem | null>(null);
   const [showQR, setShowQR]       = useState(false);
   const [qrError, setQrError]     = useState(false);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(MENU_ITEMS);
+  const [loading, setLoading]     = useState(true);
   const insets = useSafeAreaInsets();
+  const router  = useRouter();
+  const tapCountRef = useRef(0);
+  const tapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL ?? '';
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res  = await fetch(`${BACKEND_URL}/api/menu-items`);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) setMenuItems(data as MenuItem[]);
+      } catch { /* use static fallback */ }
+      finally { setLoading(false); }
+    })();
+  }, []);
+
+  const handleLogoTap = () => {
+    tapCountRef.current += 1;
+    if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+    tapTimerRef.current = setTimeout(() => { tapCountRef.current = 0; }, 3000);
+    if (tapCountRef.current >= 5) {
+      tapCountRef.current = 0;
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      router.push('/admin');
+    }
+  };
 
   const appUrl = process.env.EXPO_PUBLIC_BACKEND_URL ?? 'https://banana-milk-shop.preview.emergentagent.com';
   const qrSrc  = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&bgcolor=ffffff&color=1B5E20&data=${encodeURIComponent(appUrl)}`;
 
-  const items = activeCat === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.categoryId === activeCat);
+  const items = activeCat === 'all' ? menuItems : menuItems.filter(i => i.categoryId === activeCat);
   const t = (en: string, ar: string) => (isArabic ? ar : en);
 
   return (
@@ -48,10 +78,10 @@ export default function MenuScreen() {
           <Text style={s.hBtnLabel}>{t('QR', 'QR')}</Text>
         </TouchableOpacity>
 
-        <View style={s.logoWrap}>
+        <TouchableOpacity style={s.logoWrap} onPress={handleLogoTap} testID="logo-tap" activeOpacity={1}>
           <Text style={s.logoMain}>🍌 MOUZY</Text>
           <Text style={s.logoSub}>{t('Banana Avil Milk', 'بنانا أويل ميلك')}</Text>
-        </View>
+        </TouchableOpacity>
 
         <TouchableOpacity testID="lang-toggle" onPress={toggleLanguage} style={s.langBtn}>
           <Text style={s.langTxt}>{isArabic ? 'EN' : 'عربي'}</Text>
