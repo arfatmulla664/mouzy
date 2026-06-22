@@ -30,6 +30,7 @@ export default function MenuScreen() {
   const [activeCat, setActiveCat] = useState('all');
   const [selected, setSelected]   = useState<MenuItem | null>(null);
   const [showQR, setShowQR]       = useState(false);
+  const [qrError, setQrError]     = useState(false);
   const insets = useSafeAreaInsets();
 
   const appUrl = process.env.EXPO_PUBLIC_BACKEND_URL ?? 'https://banana-milk-shop.preview.emergentagent.com';
@@ -97,11 +98,10 @@ export default function MenuScreen() {
 
       {/* ── Bottom Order Banner ────────────────────────── */}
       <View style={[s.orderBar, { paddingBottom: insets.bottom + 6 }]}>
-        <Text style={s.orderTxt}>
-          🛒  {t('Order at Cash Counter', 'اطلب من الكاشير')}
-          {'   •   '}
-          {t('Additional 15% VAT on bill', 'يُضاف 15% ضريبة على الفاتورة')}
+        <Text style={s.orderTxt} testID="order-banner">
+          🛒  Order at Cash Counter  |  اطلب من الكاشير
         </Text>
+        <Text style={s.orderTxtSub}>Additional 15% VAT on bill  •  يُضاف 15% ضريبة</Text>
       </View>
 
       {/* ── Item Detail Sheet ──────────────────────────── */}
@@ -190,7 +190,20 @@ export default function MenuScreen() {
               {t('Scan to view our full menu', 'امسح للاطلاع على قائمتنا الكاملة')}
             </Text>
             <View style={s.qrImgWrap}>
-              <Image source={{ uri: qrSrc }} style={s.qrImg} resizeMode="contain" />
+              {qrError ? (
+                <View style={s.qrFallback}>
+                  <Text style={s.qrFallbackIcon}>⬛</Text>
+                  <Text style={s.qrFallbackTxt}>Scan the URL below</Text>
+                  <Text style={s.qrFallbackAr}>امسح الرابط أدناه</Text>
+                </View>
+              ) : (
+                <Image
+                  source={{ uri: qrSrc }}
+                  style={s.qrImg}
+                  resizeMode="contain"
+                  onError={() => setQrError(true)}
+                />
+              )}
             </View>
             <Text style={s.qrUrl} numberOfLines={1}>{appUrl}</Text>
             <Text style={s.qrNote}>
@@ -303,8 +316,9 @@ const s = StyleSheet.create({
   row:         { gap: 12, marginBottom: 12 },
 
   // Order Banner
-  orderBar:    { backgroundColor: C.green, paddingTop: 12, paddingHorizontal: 16 },
-  orderTxt:    { color: C.yellow, fontSize: 12, fontWeight: '600', textAlign: 'center' },
+  orderBar:    { backgroundColor: C.green, paddingTop: 10, paddingBottom: 6, paddingHorizontal: 16 },
+  orderTxt:    { color: C.yellow, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 2 },
+  orderTxtSub: { color: 'rgba(255,215,0,0.7)', fontSize: 10, textAlign: 'center' },
 
   // Modal
   modalWrap:   { flex: 1, justifyContent: 'flex-end' },
@@ -341,6 +355,10 @@ const s = StyleSheet.create({
   qrSubtitle:  { fontSize: 14, color: C.textMuted, marginBottom: 24, textAlign: 'center' },
   qrImgWrap:   { backgroundColor: C.white, padding: 12, borderRadius: 20, borderWidth: 3, borderColor: C.green, marginBottom: 16 },
   qrImg:       { width: 220, height: 220 },
+  qrFallback:  { width: 220, height: 220, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f5f5f5', borderRadius: 12 },
+  qrFallbackIcon:{ fontSize: 48, marginBottom: 12 },
+  qrFallbackTxt: { fontSize: 14, color: C.green, fontWeight: '600', textAlign: 'center' },
+  qrFallbackAr:  { fontSize: 13, color: C.textMuted, marginTop: 4, textAlign: 'center' },
   qrUrl:       { fontSize: 11, color: C.textMuted, marginBottom: 8, textAlign: 'center' },
   qrNote:      { fontSize: 13, color: C.green, fontWeight: '600', textAlign: 'center' },
 });
