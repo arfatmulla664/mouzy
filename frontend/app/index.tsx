@@ -118,7 +118,7 @@ export default function MenuScreen() {
         testID="menu-list"
         numColumns={2}
         data={items}
-        keyExtractor={i => i.id}
+        keyExtractor={i => (i as any)._id || i.id || i.nameEn}
         columnWrapperStyle={s.row}
         contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: insets.bottom + 72 }}
         ListHeaderComponent={<HeroBanner isArabic={isArabic} t={t} />}

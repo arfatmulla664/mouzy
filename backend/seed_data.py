@@ -12,7 +12,7 @@ I = {
     'fruitNut':   'https://mouzy.in/storage/menu/items/rENw6HRUTm9kDjsthBwlyyLrLqur7YBqdNRNddRn.png',
     'chocoNut':   'https://mouzy.in/storage/menu/items/OR10ICkiCkDdpYz8fTgR7jJ9goRJ5bEcslnn1fDO.png',
     'mangoNut':   'https://mouzy.in/storage/menu/items/p8WIQ12EQWu2UnzDZK7fluqb7MTUq0Qj1xGeMMka.png',
-    'pistaNut':   'https://mouzy.in/storage/menu/items/G4pcl3CcFWkMRSr9CDdUeyVfNEHWFM2iuPuMwfY.png',
+    'pistaNut':   'https://images.pexels.com/photos/12419198/pexels-photo-12419198.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
     'rioNut':     'https://mouzy.in/storage/menu/items/OhmCZN7cYochPx6lN3xXP9rW4MEljadPp0RlOC2U.png',
     'royal':      'https://mouzy.in/storage/menu/items/kAnXczsH78yG5kC8QIcgfrTW87hlniRsjwI4b8av.png',
     'redBerry':   'https://mouzy.in/storage/menu/items/jj3yCDNrcjz4yTtSyclhExmyIGeityD32USCdl4E.png',
@@ -22,8 +22,13 @@ I = {
     'strawCream': 'https://images.pexels.com/photos/8178732/pexels-photo-8178732.jpeg',
     'falooda1':   'https://images.pexels.com/photos/18646641/pexels-photo-18646641.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
     'falooda2':   'https://images.pexels.com/photos/2835351/pexels-photo-2835351.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-    'samosa':     'https://images.pexels.com/photos/37153389/pexels-photo-37153389.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-    'miniSandwich':'https://images.pexels.com/photos/16436249/pexels-photo-16436249.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'sambuliChicken': 'https://images.pexels.com/photos/27520509/pexels-photo-27520509.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'sambuliCrispy':  'https://images.pexels.com/photos/10836985/pexels-photo-10836985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'miniSandwich':   'https://images.pexels.com/photos/33419114/pexels-photo-33419114.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'clubSandwich':   'https://images.pexels.com/photos/5446516/pexels-photo-5446516.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'pbToast':        'https://images.pexels.com/photos/4109380/pexels-photo-4109380.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'nutellaToast':   'https://images.pexels.com/photos/13689976/pexels-photo-13689976.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    'biscoffToast':   'https://images.pexels.com/photos/29808178/pexels-photo-29808178.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
 }
 
 def m(cat, en, ar, den, dar, img, ps, pl, badge=None):
@@ -111,16 +116,16 @@ SEED_ITEMS = [
     m('regular','Special','سبيشل','The signature MOUZY special — maximum toppings, maximum flavour.','سبيشل موزي — أقصى الإضافات وأقصى النكهة.',I['royal'],10,10,'popular'),
 
     # ── Cheesy Hot ──────────────────────────────────────────────────
-    m('cheesy','Cheesy Chicken Samoosa','سمونة دجاج بالجبنة','Crispy fried samoosa filled with spiced chicken and melted cheese.','سمونة مقلية مقرمشة محشوة بالدجاج المتبل والجبنة.',I['samosa'],5,5,'popular'),
-    m('cheesy','Cheesy Mini Sandwich','شطيرة صغيرة بالجبنة','Bite-sized mini sandwiches loaded with cheesy chicken filling.','شطائر صغيرة محشوة بالدجاج والجبنة.',I['miniSandwich'],5,5),
-    m('cheesy','Cheesy Chicken Club Sandwich','ساندوتش كلوب دجاج بالجبنة','A hearty club sandwich with grilled chicken and melted cheese.','ساندوتش كلوب بالدجاج المشوي والجبنة المذوبة.',I['miniSandwich'],8,8),
-    m('cheesy','Cheesy Chicken Bake','خبز الدجاج بالجبنة','Freshly baked bread topped with seasoned chicken and bubbling cheese.','خبز طازج مع دجاج متبل وجبنة فقاعية.',I['samosa'],8,8),
-    m('cheesy','Peanut Butter Bruunch','بروانش بينوت بوتر','Toasted banana bruunch with smooth peanut butter and honey.','بروانش موز محمص مع زبدة الفول السوداني والعسل.',I['miniSandwich'],7,7),
-    m('cheesy','Nutella Bruunch','بروانش نوتيلا','Warm banana bruunch with a generous layer of creamy Nutella.','بروانش موز دافئ مع طبقة سخية من النوتيلا.',I['miniSandwich'],7,7),
-    m('cheesy','Biscoff Bruunch','بروانش بيسكوف','Toasted banana bruunch smeared with irresistible Biscoff spread.','بروانش موز محمص مع مربى البيسكوف.',I['miniSandwich'],7,7,'new'),
+    m('cheesy','Cheesy Chicken Samoosa','سمبولي بان دجاج بالجبنة','Crispy chicken-filled sambuli bun sandwich with melted cheese.','سمبولي بان محشو بالدجاج المتبل والجبنة المذوبة.',I['sambuliChicken'],5,5,'popular'),
+    m('cheesy','Cheesy Mini Sandwich','شطيرة صغيرة بالجبنة','Bite-sized mini bun sandwiches loaded with cheesy chicken filling.','شطائر صغيرة محشوة بالدجاج والجبنة.',I['miniSandwich'],5,5),
+    m('cheesy','Cheesy Chicken Club Sandwich','ساندوتش كلوب دجاج بالجبنة','A hearty club sandwich with grilled chicken, lettuce, and melted cheese.','ساندوتش كلوب بالدجاج المشوي والخس والجبنة المذوبة.',I['clubSandwich'],8,8),
+    m('cheesy','Cheesy Chicken Bake','خبز الدجاج بالجبنة','Crispy baked chicken sambuli sandwich with seasoned chicken and cheese.','سمبولي بان بالدجاج المقرمش والجبنة.',I['sambuliCrispy'],8,8),
+    m('cheesy','Peanut Butter Bruunch','بروانش بينوت بوتر','Toasted banana bruunch with smooth peanut butter and honey.','بروانش موز محمص مع زبدة الفول السوداني والعسل.',I['pbToast'],7,7),
+    m('cheesy','Nutella Bruunch','بروانش نوتيلا','Warm banana bruunch with a generous layer of creamy Nutella.','بروانش موز دافئ مع طبقة سخية من النوتيلا.',I['nutellaToast'],7,7),
+    m('cheesy','Biscoff Bruunch','بروانش بيسكوف','Toasted banana bruunch smeared with irresistible Biscoff spread.','بروانش موز محمص مع مربى البيسكوف.',I['biscoffToast'],7,7,'new'),
 
     # ── Combo Offers ────────────────────────────────────────────────
-    m('combo','Normal Avil Milk + Samoosa','أويل ميلك + سمونة دجاج','Best value! Regular avil milk paired with a crispy chicken samoosa.','أفضل قيمة! أويل ميلك عادي مع سمونة دجاج مقرمشة.',I['samosa'],9,9,'popular'),
+    m('combo','Normal Avil Milk + Samoosa','أويل ميلك + سمبولي بان دجاج','Best value! Regular avil milk paired with a crispy chicken sambuli bun.','أفضل قيمة! أويل ميلك عادي مع سمبولي بان دجاج مقرمش.',I['sambuliChicken'],9,9,'popular'),
 
     # ── Falooda & Specials ──────────────────────────────────────────
     m('falooda','Mango Mastani','مانجو مستاني',

@@ -86,7 +86,8 @@ async def get_menu_items():
     docs = await db.menu_items.find({"isVisible": True}).sort("categoryId", 1).to_list(500)
     result = []
     for d in docs:
-        d['_id'] = str(d['_id'])
+        d['id'] = str(d['_id'])
+        d['_id'] = d['id']
         result.append(d)
     return result
 
@@ -97,7 +98,8 @@ async def get_all_menu_items(request: Request):
     docs = await db.menu_items.find().sort("categoryId", 1).to_list(500)
     result = []
     for d in docs:
-        d['_id'] = str(d['_id'])
+        d['id'] = str(d['_id'])
+        d['_id'] = d['id']
         result.append(d)
     return result
 
