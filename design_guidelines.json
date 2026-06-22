@@ -1,0 +1,128 @@
+{
+  "project_context": {
+    "domain": "Restaurant & Cafe Digital Menu",
+    "theme": "Light",
+    "archetype": "Organic & Earthy + Premium (MOUZY Brand colors)",
+    "target_audience": "Walk-in customers in Saudi Arabia (EN/AR)",
+    "app_type": "mobile_web_app"
+  },
+  "colors": {
+    "brand_primary": "#1B5E20",
+    "brand_secondary": "#FFD700",
+    "background": "#FDFBF7",
+    "surface": "#FFFFFF",
+    "surface_glass": "rgba(255, 255, 255, 0.8)",
+    "text_main": "#0A240D",
+    "text_muted": "#4B6B50",
+    "border": "#E8E5DF",
+    "error": "#D32F2F"
+  },
+  "typography": {
+    "fonts": {
+      "english": {
+        "heading": "Outfit",
+        "body": "Plus Jakarta Sans"
+      },
+      "arabic": {
+        "heading": "Alexandria",
+        "body": "Tajawal"
+      }
+    },
+    "hierarchy": {
+      "h1": "text-4xl font-bold tracking-tight",
+      "h2": "text-2xl font-bold tracking-tight",
+      "h3": "text-xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "label": "text-sm uppercase tracking-widest font-semibold"
+    }
+  },
+  "layout_and_spacing": {
+    "container": "max-w-md mx-auto min-h-screen bg-[#FDFBF7] relative pb-24 shadow-2xl",
+    "padding": "px-4 py-6 md:px-6",
+    "border_radius": {
+      "card": "rounded-[32px]",
+      "button": "rounded-full",
+      "chip": "rounded-full",
+      "bottom_sheet": "rounded-t-[40px]"
+    },
+    "grid": "grid-cols-1 gap-6"
+  },
+  "components": {
+    "header": {
+      "style": "sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-[#1B5E20]/10 px-4 py-4 flex justify-between items-center transition-all",
+      "elements": "Language Toggle (EN/AR) on right, Logo/Brand text in center, QR icon on left"
+    },
+    "hero_banner": {
+      "style": "relative w-full h-[35vh] overflow-hidden rounded-b-[40px] mb-6 shadow-md",
+      "overlay": "bg-gradient-to-t from-[#1B5E20]/90 via-[#1B5E20]/30 to-transparent",
+      "text_placement": "absolute bottom-6 left-6 right-6 text-white text-center"
+    },
+    "category_chips": {
+      "container": "flex gap-3 overflow-x-auto py-3 px-4 scrollbar-hide snap-x",
+      "active": "bg-[#1B5E20] text-[#FFD700] px-6 py-2.5 rounded-full font-semibold text-sm whitespace-nowrap snap-center shadow-md",
+      "inactive": "bg-white text-[#1B5E20] border border-[#E8E5DF] px-6 py-2.5 rounded-full font-medium text-sm whitespace-nowrap snap-center"
+    },
+    "menu_card": {
+      "style": "flex flex-col bg-white rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgba(27,94,32,0.06)] border border-[#1B5E20]/5 relative mb-6 mx-4 cursor-pointer",
+      "image": "w-full h-72 object-cover",
+      "content": "p-5 flex flex-col gap-1",
+      "price_tag": "absolute top-4 right-4 bg-[#FFD700] text-[#1B5E20] px-4 py-1.5 rounded-full font-bold text-sm shadow-md"
+    },
+    "bottom_sheet": {
+      "style": "bg-white rounded-t-[40px] p-6 shadow-2xl border-t border-[#1B5E20]/10 flex flex-col gap-4",
+      "image": "w-full h-72 object-cover rounded-[24px] mb-2"
+    },
+    "info_banner": {
+      "style": "fixed bottom-0 w-full max-w-md bg-[#1B5E20] text-[#FFD700] p-4 text-center font-medium text-sm z-40 rounded-t-2xl shadow-[0_-10px_20px_rgba(0,0,0,0.1)] flex items-center justify-center gap-2",
+      "text": "Order at Cash Counter | اطلب من الكاشير"
+    },
+    "qr_modal": {
+      "style": "flex flex-col items-center justify-center p-8 bg-white rounded-[32px] gap-6 text-center"
+    }
+  },
+  "media": {
+    "hero_banner": "https://images.unsplash.com/photo-1553787499-6f9133860278?crop=entropy&cs=srgb&fm=jpg",
+    "menu_items": [
+      {
+        "category": "Fusion Avil Milk",
+        "name": "Choco Nut Fusion",
+        "image_url": "https://images.pexels.com/photos/17942953/pexels-photo-17942953.jpeg"
+      },
+      {
+        "category": "Diet Avil Milk",
+        "name": "Red Berry Diet",
+        "image_url": "https://images.pexels.com/photos/3342301/pexels-photo-3342301.jpeg"
+      },
+      {
+        "category": "Supreme Avil Milk",
+        "name": "Fruit Nut Supreme",
+        "image_url": "https://images.unsplash.com/photo-1594488506255-a8bbfdeedbaf?crop=entropy&cs=srgb&fm=jpg"
+      },
+      {
+        "category": "Banana Bliss Shake",
+        "name": "Classic Bliss",
+        "image_url": "https://images.unsplash.com/photo-1619158403521-ed9795026d47?crop=entropy&cs=srgb&fm=jpg"
+      }
+    ]
+  },
+  "interactions_and_animations": {
+    "page_transition": "Framer motion opacity and y offset",
+    "card_interaction": "Scale down to 0.98 on press/active using motion or transition classes",
+    "drawer": "Use Shadcn Drawer or custom bottom sheet with framer-motion for drag to dismiss."
+  },
+  "bilingual_rules": {
+    "direction": "Toggle <div dir='rtl'> for Arabic content. Ensure layouts use logical Tailwind properties (e.g., ms-4, pe-2) instead of physical ones (ml-4, pr-2) so they flip automatically.",
+    "fonts": "Apply Arabic font classes globally when AR is active."
+  },
+  "accessibility": {
+    "contrast": "Ensure sufficient contrast. Text on yellow (#FFD700) must be dark (#0A240D).",
+    "aria": "Add aria-labels to all buttons, especially the language toggle and category chips."
+  },
+  "testing": {
+    "attributes": "Every interactive and key informational element MUST include a data-testid attribute (e.g., data-testid='lang-toggle', data-testid='menu-card-0', data-testid='order-banner')."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use QrCode, Globe (for language), ChevronLeft/Right, X (for closing modals/sheets)"
+  }
+}
